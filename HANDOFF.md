@@ -185,3 +185,28 @@ app/src/main/java/com/example/kernelsustyleuikit/
 
 接手时建议顺序：`README.md` → `HANDOFF.md` → `finance/LoanCalculator.kt` 与 `BalanceBookCodec.kt`
 → `ui/screen/finance/LoanDetailPage.kt` → 跑 `testDebugUnitTest` → 构建 release 装机。
+
+---
+
+## 7. 网页版（docs/，2026-12 新增）
+
+同一套功能做成纯静态网页，无框架、无后端、无构建步骤，数据存浏览器 localStorage。
+
+- 在线访问（GitHub Pages，源 = `main` 分支 `/docs`，HTTPS）：<https://sceneer.github.io/balancebook/>
+- 本地访问：桌面 `启动余额簿网页版.bat`（或 `cd docs && python -m http.server 8090`），
+  Edge/Chrome 打开 <http://127.0.0.1:8090/>；同一 Wi-Fi 的 Mac / iPhone Safari 打开
+  `http://<电脑局域网IP>:8090/`（开发机示例 192.168.31.182）。
+- 入口文件：`docs/index.html`、`docs/styles.css`、`docs/app.js`（约 2.4k 行）。
+- 数据键：localStorage `balancebook.web.v2`；导出 JSON 与安卓版 version 2 兼容
+  （`settings` / `transactions` / `loans` 字段一致，含 `interestEnabled`、`reminderEnabled`、
+  `interestMode`、`fixedInterestScope`、`payments` 等），可双向导入导出。
+- 已实现：首页概览（总余额 / 本月结余 / 借出待收 / 预算进度 / 最近流水）、账单
+  （月份切换、收支统计、分类占比、按天分组、增删改）、借款（汇总、筛选、详情、
+  利息与分期提醒主开关、还款计划、还款记录、删除）、额度与余额、设置
+  （主题、提醒开关、导入导出、示例数据、清空）。支持 `?demo=1` 演示数据、
+  `?selftest=1` 自检（17 项：等额本息/先息后本/无息/固定利息/还款进度/日期/JSON 往返）。
+- 已验证：Edge 无头渲染截图正常；自检 17/17 PASS；Pages 构建 `built`，
+  线上 `index.html`、`app.js`、`styles.css` 均 HTTP 200。
+- 限制：网页版无法读取系统通知，通知自动记账仅安卓版；无云同步（数据只在本机浏览器）；
+  不同浏览器的 localStorage 相互隔离，换浏览器/换电脑请用导出/导入 JSON 迁移。
+  借款计算与安卓版同一套规则（按 365 天/12 月折算、先息后本/等额本息、固定利息总/每期）。
