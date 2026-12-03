@@ -241,3 +241,15 @@ release 暂未开启 R8（`isMinifyEnabled = false`），避免裁剪 `kotlinx.s
 
 > 说明：模板 KernelSU-Style-UI-Kit 及第三方依赖仍遵循其各自原始协议，
 > 本协议适用于本项目新增的代码、UI 与文档内容。
+
+## 网页版（web/）
+
+同一套功能做成纯静态网页（无依赖、无后端），数据保存在浏览器 localStorage，
+导入导出与安卓版通用（JSON version 2）。支持 Edge / Chrome / Safari。
+
+- 在线访问（GitHub Pages）：<https://sceneer.github.io/balancebook/>
+- 本地运行：`cd web && python -m http.server 8090`，浏览器打开 <http://127.0.0.1:8090/>
+- 局域网手机 / Mac Safari：`http://<电脑局域网IP>:8090/`（需本机启动上面的命令）
+- 网页版功能：首页概览、账单（月度统计/分类/按天分组）、借款（利息/分期提醒主开关、
+  还款记录、还款计划）、额度与余额、设置（主题/导入导出/示例数据）。
+  通知自动记账仅安卓版支持（网页无法读取系统通知）。
